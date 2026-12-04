@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import com.cartaxsystem.carpricing.model.Region;
 
+@Deprecated 
 @Component
 public class CountryRegionResolver {
     private final Map<String, Region> countryRegions = Map.ofEntries(

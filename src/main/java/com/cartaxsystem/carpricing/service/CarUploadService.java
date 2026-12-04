@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -56,7 +57,12 @@ public class CarUploadService {
                 String country= row[2];
                 double basePrice= Double.parseDouble(row[3]);
                 double taxRate= Double.parseDouble(row[3]);
-                Region region= countryRegionResolver.getRegion(country);
+
+                //not in use
+                //@Deprecated 
+                //Region region= countryRegionResolver.getRegion(country);
+
+                Region region= Region.getRegion(country);
                 TaxCalculationStrategy strategy= strategyResolver.getStrategy(region);
                 double taxAmount = strategy.calculateTax(basePrice, taxRate);
                 double finalPrice = basePrice + taxAmount;
